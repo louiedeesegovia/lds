@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <meta name="description" content="Personal portfolio of Louie Dee Segovia: filmmaker, video editor and Computer Science student from Butuan City, Philippines.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home" class="nav-logo" id="navLogo" aria-label="Back to top">Portfolio</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-section="home">Home</a></li>
+        <li><a href="#about" data-section="about">About</a></li>
+        <li><a href="#skills" data-section="skills">Skills</a></li>
+        <li><a href="#projects" data-section="projects">Projects</a></li>
+        <li><a href="#recognition" data-section="recognition">Recognition</a></li>
+        <li><a href="#education" data-section="education">Education</a></li>
+        <li><a href="#contact" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to light theme">
+          <span class="icon-btn-glyph" id="themeGlyph" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <span class="menu-bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Shown while data/portfolio.json is loading, replaced by an error message if loading fails -->
+  <div class="status" id="status" role="status" aria-live="polite">
+    <div class="loader" aria-hidden="true"></div>
+    <p>Loading portfolio…</p>
+  </div>
+
+  <main id="main" hidden>
+    <section id="home" class="hero" aria-labelledby="heroName">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="hero-tag" id="heroTag"></p>
+          <h1 class="hero-name" id="heroName"></h1>
+          <p class="hero-sub" id="heroSub"></p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" id="heroCta" href="#projects"></a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img id="heroImage" width="800" height="800" alt="">
+        </figure>
+      </div>
+    </section>
+
+    <section id="about" class="section alt" aria-labelledby="aboutTitle">
+      <p class="section-label">Who I am</p>
+      <h2 class="section-title" id="aboutTitle">About me</h2>
+      <div class="about-grid">
+        <div class="about-text" id="aboutText"></div>
+        <div class="about-side">
+          <ul class="stat-grid" id="statGrid" aria-label="Quick facts"></ul>
+          <div class="about-extra">
+            <h3>Interests</h3>
+            <ul class="chips" id="interests"></ul>
+            <h3>Goal</h3>
+            <p id="goals"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="skillsTitle">
+      <p class="section-label">Capabilities</p>
+      <h2 class="section-title" id="skillsTitle">Skills</h2>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <section id="projects" class="section alt" aria-labelledby="projectsTitle">
+      <p class="section-label">Portfolio</p>
+      <h2 class="section-title" id="projectsTitle">Projects</h2>
+      <div class="filter-bar" id="filterBar" role="group" aria-label="Filter projects by category"></div>
+      <p class="filter-count" id="filterCount" aria-live="polite"></p>
+      <div class="project-grid" id="projectGrid"></div>
+    </section>
+
+    <section id="recognition" class="section" aria-labelledby="recognitionTitle">
+      <p class="section-label">Festivals</p>
+      <h2 class="section-title" id="recognitionTitle">Recognition</h2>
+      <ol class="recognition-list" id="recognitionList"></ol>
+    </section>
+
+    <section id="education" class="section alt" aria-labelledby="educationTitle">
+      <p class="section-label">Background</p>
+      <h2 class="section-title" id="educationTitle">Education</h2>
+      <div class="education-list" id="educationList"></div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contactTitle">
+      <p class="section-label">Get in touch</p>
+      <h2 class="section-title" id="contactTitle">Contact</h2>
+      <div class="contact-inner">
+        <p class="contact-text" id="contactText"></p>
+        <ul class="contact-items" id="contactItems"></ul>
+        <a class="btn btn-primary" id="contactCta" href="#contact">Send me a message</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter" hidden>
+    <p id="footerCopy"></p>
+    <p class="footer-note" id="footerNote"></p>
+  </footer>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top" hidden>
+    <span aria-hidden="true">↑</span>
+  </button>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <form method="dialog" class="lightbox-bar">
+      <button class="icon-btn" aria-label="Close image viewer">
+        <span aria-hidden="true">✕</span>
+      </button>
+    </form>
+    <div class="lightbox-frame" id="lightboxFrame"></div>
+    <p id="lightboxCaption"></p>
+  </dialog>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
